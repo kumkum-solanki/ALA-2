@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cartoon Profile Card</title>
+  <style>
+    /* Reset */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{display:flex;align-items:center;justify-content:center;gap:20px;font-family:Inter, 'Segoe UI', Roboto, Arial;background:linear-gradient(180deg,#f6fbff,#e9f3ff);padding:32px}
+
+    /* Page blobs */
+    .bg-blob{position:fixed;pointer-events:none;border-radius:50%;filter:blur(60px);opacity:0.8}
+    .b1{width:420px;height:420px;left:-80px;top:-120px;background:linear-gradient(135deg,#ffd1dc,#ffd8a8);}
+    .b2{width:360px;height:360px;right:-80px;bottom:-80px;background:linear-gradient(135deg,#cfe9ff,#bde7d8);}
+
+    /* Card */
+    .card{width:820px;max-width:100%;display:grid;grid-template-columns:320px 1fr;gap:20px;background:#fff;border-radius:22px;box-shadow:0 18px 40px rgba(50,61,87,0.12);overflow:hidden;padding:22px;align-items:center;transform:translateY(20px);animation:pop 700ms cubic-bezier(.2,.9,.3,1) forwards}
+    @keyframes pop{to{transform:none}}
+
+    /* Left: cartoon panel */
+    .cartoon-panel{display:flex;flex-direction:column;align-items:center;gap:14px;padding:18px;border-radius:16px;background:linear-gradient(180deg,#fff7f9,#fff);border:1px solid rgba(0,0,0,0.03)}
+    .scene{width:240px;height:240px;display:flex;align-items:center;justify-content:center}
+
+    /* SVG character container */
+    .char{width:160px;height:160px}
+    /* waving hand animation uses transform-origin and rotation */
+    .wave-hand{transform-origin:12px 28px;animation:wave 1.2s ease-in-out infinite}
+    @keyframes wave{0%{transform:rotate(0deg)}20%{transform:rotate(-18deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-10deg)}80%{transform:rotate(6deg)}100%{transform:rotate(0deg)}}
+    /* floating bob for the character */
+    .char-wrap{animation:float 3.5s ease-in-out infinite}
+    @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+
+    /* blink */
+    .eye{transform-origin:center;animation:blink 5s infinite}
+    @keyframes blink{0%,92%{transform:scaleY(1)}94%{transform:scaleY(0.12)}96%{transform:scaleY(1)}100%{transform:scaleY(1)}}
+
+    .smile{transition:all 220ms}
+
+    /* Name badge */
+    .name{font-size:20px;font-weight:700;color:#193249}
+    .college{font-size:13px;color:#55708a}
+
+    /* Right: details panel */
+    .details{display:flex;flex-direction:column;gap:12px;padding:18px}
+    .row{display:flex;gap:12px;flex-wrap:wrap}
+    .info{flex:1;min-width:150px;background:linear-gradient(180deg,#fbfdff,#f3f9ff);border-radius:12px;padding:12px;border:1px solid rgba(25,50,73,0.04)}
+    .label{font-size:12px;color:#6b7f90}
+    .val{font-weight:700;color:#10263a;margin-top:6px}
+
+    .bigbtn{margin-top:8px;align-self:flex-start;padding:10px 14px;border-radius:12px;background:linear-gradient(90deg,#7b61ff,#32c1d5);color:white;border:none;cursor:pointer;font-weight:700}
+
+    /* footer small */
+    .small{font-size:12px;color:#6b7f90;margin-top:8px}
+
+    @media (max-width:760px){.card{grid-template-columns:1fr;}.scene{width:180px;height:180px}}
+  </style>
+</head>
+<body>
+  <div class="bg-blob b1" aria-hidden></div>
+  <div class="bg-blob b2" aria-hidden></div>
+
+  <div class="card" id="card">
+    <div class="cartoon-panel">
+      <div class="scene">
+        <!-- Simple SVG cartoon: round face, eyes, smile, waving hand -->
+        <div class="char-wrap">
+          <svg class="char" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+            <!-- body circle -->
+            <g transform="translate(10,6)">
+              <ellipse cx="50" cy="50" rx="44" ry="44" fill="#ffd9e0" stroke="#ffb4c6" stroke-width="1.5" />
+
+              <!-- left eye -->
+              <g class="eye" transform="translate(30,44)">
+                <ellipse cx="0" cy="0" rx="6" ry="6" fill="#10263a" />
+              </g>
+              <!-- right eye -->
+              <g class="eye" transform="translate(70,44)">
+                <ellipse cx="0" cy="0" rx="6" ry="6" fill="#10263a" />
+              </g>
+
+              <!-- smile -->
+              <path class="smile" d="M28,70 Q50,84 72,70" fill="transparent" stroke="#10263a" stroke-width="3" stroke-linecap="round"/>
+
+              <!-- hair (top) -->
+              <path d="M12,30 C28,8 72,8 88,30" fill="#2d2b3a" opacity="0.85" />
+
+              <!-- right hand (waving) -->
+              <g transform="translate(88,60)">
+                <g class="wave-hand">
+                  <rect x="0" y="0" width="12" height="28" rx="6" ry="6" fill="#ffd9e0" transform="rotate(18 6 14)" />
+                  <circle cx="6" cy="-2" r="6" fill="#ffd9e0" />
+                </g>
+              </g>
+
+              <!-- left hand (resting) -->
+              <g transform="translate(-6,66)">
+                <rect x="0" y="0" width="12" height="28" rx="6" ry="6" fill="#ffd9e0" transform="rotate(-6 6 14)" />
+              </g>
+
+              <!-- blush -->
+              <ellipse cx="25" cy="62" rx="6" ry="4" fill="#ffb4c6" opacity="0.9"/>
+              <ellipse cx="75" cy="62" rx="6" ry="4" fill="#ffb4c6" opacity="0.9"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div style="text-align:center">
+        <div class="name" id="fullname">Full Name</div>
+        <div class="college" id="college">Gyamanjari Innovative University</div>
+      </div>
+
+    </div>
+
+    <div class="details">
+      <div class="row">
+        <div class="info">
+          <div class="label">Enrollment No.</div>
+          <div class="val" id="enroll">240905040064</div>
+        </div>
+        <div class="info">
+          <div class="label">Branch</div>
+          <div class="val" id="branch">Computer Engineering</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="info">
+          <div class="label">Year / Semester</div>
+          <div class="val" id="year">2nd Year</div>
+        </div>
+        <div class="info">
+          <div class="label">Phone / Email</div>
+          <div class="val" id="contact">+91-9904802529<br><small id="email" style="font-weight:600;color:#3b6b8a"></small></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="info" style="flex-basis:100%">
+          <div class="label">Address</div>
+          <div class="val" id="address">City, State, Country</div>
+        </div>
+      </div>
+
+      <button class="bigbtn" id="customize">Customize Character</button>
+      <div class="small">Note: Click "Customize Character" to cycle skin/hair colors and change avatar initials (editable in script).</div>
+    </div>
+  </div>
+
+  <script>
+    // === Edit your details here ===
+    const user = {
+      name: 'Kumkum Solanki',
+      enrollment: '240905040064',
+      branch: 'Computer Engineering',
+      year: '2nd Year',
+      email: 'solankikumkum@gmail.com',
+      phone: '+91-9904802529',
+      college: 'Gyamanjari Innovative University',
+      address: 'bhavnagar, Gujarat, India'
+    };
+
+    // Fill UI
+    document.getElementById('fullname').textContent = user.name;
+    document.getElementById('enroll').textContent = user.enrollment;
+    document.getElementById('branch').textContent = user.branch;
+    document.getElementById('year').textContent = user.year;
+    document.getElementById('college').textContent = user.college;
+    document.getElementById('address').textContent = user.address;
+    document.getElementById('contact').childNodes[2].textContent = user.phone;
+    document.getElementById('email').textContent = user.email;
+
+    // Customize character: cycle through colors/hair styles quickly
+    const palettes = [
+      {skin:'#ffd9e0',hair:'#2d2b3a'},
+      {skin:'#ffe9c9',hair:'#4b2d1f'},
+      {skin:'#ffe0f0',hair:'#1f3a5f'}
+    ];
+    let p = 0;
+    document.getElementById('customize').addEventListener('click', ()=>{
+      p = (p+1) % palettes.length;
+      const s = palettes[p];
+      // update skin fill in SVG
+      const svg = document.querySelector('.char');
+      if(svg){
+        // body ellipse is first shape inside group -> select by index
+        const body = svg.querySelector('ellipse');
+        if(body) body.setAttribute('fill', s.skin);
+        const hair = svg.querySelector('path');
+        if(hair) hair.setAttribute('fill', s.hair);
+      }
+    });
+
+    // Small interaction: when user hovers the card, character waves faster
+    const card = document.getElementById('card');
+    const hand = document.querySelector('.wave-hand');
+    card.addEventListener('mouseenter', ()=>{ if(hand) hand.style.animationDuration = '0.9s'; });
+    card.addEventListener('mouseleave', ()=>{ if(hand) hand.style.animationDuration = '1.2s'; });
+
+  </script>
+</body>
+</html>
